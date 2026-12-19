@@ -1,0 +1,8 @@
+test "Two strikes clear Floor 1 and persist gold":
+  expect text "hp-line" == "Sentinel HP: 20"
+  tap "btn-strike"
+  tap "btn-strike"
+  expect text "floor-line" == "FLOOR 2 · GOLD 120"
+  reload
+  tap "nav-forge"
+  expect text "forge-summary" == "Blade: Iron · Gold: 120"

@@ -1,0 +1,52 @@
+routes nav:
+  dungeon "/" render=build
+  forge "/forge" render=build
+  notfound render=build
+
+component EmberForgeHud:
+  state floor = 1
+  state gold = 0 persist
+  state sentinelHp = 20
+  state blade = "Iron" persist
+  derive routeName = top(nav).name
+
+  action goDungeon:
+    nav = go(nav, path("dungeon"))
+
+  action goForge:
+    nav = push(nav, path("forge"))
+
+  action strike:
+    if sentinelHp <= 10:
+      let nextFloor = floor + 1
+      gold = gold + 120 * floor
+      floor = nextFloor
+      sentinelHp = 15 + nextFloor * 5
+    else:
+      sentinelHp = sentinelHp - 10
+
+  action upgradeBlade(next: string):
+    blade = next
+
+  view:
+    main testId="root":
+      column max-width="54rem" margin-left="auto" margin-right="auto" padding=20 gap=14:
+        row justify-content="space-between" align-items="center":
+          button "EMBER FORGE TACTICS" press=goDungeon padding-top=8 padding-bottom=8 padding-left=14 padding-right=14 border-radius=10 font-weight=800 testId="nav-dungeon"
+          button "Forge" press=goForge padding-top=7 padding-bottom=7 padding-left=12 padding-right=12 border-radius=8 testId="nav-forge"
+        if routeName == "forge":
+          column gap=10 testId="screen-forge":
+            h1 "Ember Anvil" font-size=22 font-weight=700
+            text `Blade: ${blade} · Gold: ${gold}` font-size=14 testId="forge-summary"
+            row gap=8:
+              button "Iron" press=upgradeBlade("Iron") padding-top=8 padding-bottom=8 padding-left=12 padding-right=12 border-radius=8 testId="blade-iron"
+              button "Obsidian" press=upgradeBlade("Obsidian") padding-top=8 padding-bottom=8 padding-left=12 padding-right=12 border-radius=8 testId="blade-obsidian"
+        elif routeName == "notfound":
+          column gap=8:
+            h1 "Sealed Chamber" font-size=20 font-weight=700
+            button "Return" press=goDungeon padding-top=8 padding-bottom=8 padding-left=12 padding-right=12 border-radius=8 testId="btn-back"
+        else:
+          column background-color="-exact-secondary-grouped-background" border="1px solid -exact-separator" border-radius=16 padding=20 gap=10 testId="screen-dungeon":
+            text `FLOOR ${floor} · GOLD ${gold}` font-size=12 font-weight=700 color="-exact-system-orange" testId="floor-line"
+            h1 `Sentinel HP: ${sentinelHp}` font-size=28 font-weight=800 testId="hp-line"
+            button "STRIKE SENTINEL" press=strike padding-top=10 padding-bottom=10 padding-left=16 padding-right=16 border-radius=10 font-weight=700 testId="btn-strike"

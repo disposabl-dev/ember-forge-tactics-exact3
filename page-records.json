@@ -1,0 +1,7 @@
+{
+  "ember-forge-tactics-exact3-stable": {
+    "total": 182165,
+    "grow": [],
+    "tierAllowance": {"bytes": 65536, "for": "stable rustc without -Zbuild-std"}
+  }
+}

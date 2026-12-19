@@ -1,0 +1,12 @@
+{
+  "name": "Ember Forge Tactics HUD",
+  "short_name": "Ember Forge",
+  "id": "dev.disposabl.emberforge.exact3",
+  "start_url": "/",
+  "display": "standalone",
+  "app": { "id": "dev.disposabl.emberforge.exact3", "name": "Ember Forge Tactics", "version": "1.0.0" },
+  "host": {
+    "ios": { "minimumOS": "17.0", "deviceFamily": ["iphone", "ipad"] },
+    "macos": { "minimumOS": "14.0", "window": { "width": 960, "height": 640, "minWidth": 360, "minHeight": 480 } }
+  }
+}
